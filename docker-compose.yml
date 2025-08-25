@@ -1,0 +1,79 @@
+services:
+  # Service for running the main crawler
+  crawler:
+    build: .
+    container_name: catalonia_crawler
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    environment:
+      - PYTHONPATH=/app
+      - LOG_LEVEL=INFO
+    command: crawl --pages-per-domain 20
+    profiles:
+      - production
+
+  # Service for running the fast Catalonia-specific crawler
+  crawler-rapido:
+    build: .
+    container_name: catalonia_crawler_rapido
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - .:/app
+    environment:
+      - PYTHONPATH=/app
+      - LOG_LEVEL=INFO
+    command: rapido
+    profiles:
+      - rapido
+
+  # Service for running with custom parameters
+  crawler-custom:
+    build: .
+    container_name: catalonia_crawler_custom
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    environment:
+      - PYTHONPATH=/app
+      - LOG_LEVEL=INFO
+    command: custom --queries "protectora animales Barcelona" "asociación gatos Cataluña" --pages-per-domain 10
+    profiles:
+      - custom
+
+  # Service for running with seed file
+  crawler-seed:
+    build: .
+    container_name: catalonia_crawler_seed
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./seeds.txt:/app/seeds.txt
+    environment:
+      - PYTHONPATH=/app
+      - LOG_LEVEL=INFO
+    command: seed --seed-file seeds.txt --pages-per-domain 50 --cse-pages 20
+    profiles:
+      - seed
+
+  # Development service with interactive shell
+  crawler-dev:
+    build: .
+    container_name: catalonia_crawler_dev
+    volumes:
+      - .:/app
+      - ./data:/app/data
+      - ./logs:/app/logs
+    environment:
+      - PYTHONPATH=/app
+      - LOG_LEVEL=DEBUG
+    stdin_open: true
+    tty: true
+    command: dev
+    profiles:
+      - development
+
+volumes:
+  data:
+  logs:

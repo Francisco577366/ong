@@ -1,0 +1,36 @@
+# Sample seed URLs for testing the crawler
+# One URL or domain per line
+# Lines starting with # are comments
+
+# Real protectora websites in Catalonia
+https://www.protectorabcn.es
+https://www.faada.org
+https://www.protectoragirona.org
+https://www.protectoratarragona.org
+https://www.protectoralleida.org
+https://www.svpap.org
+https://www.protectoramataro.org
+https://www.adoptaunamic.org
+https://www.protectoradeanimales.com
+https://www.protectoradeanimalesdegranollers.org
+https://www.protectoradeanimalesdelvalles.org
+https://www.protectoradeanimalesdepalafrugell.org
+https://www.protectoradeanimalesdecaldes.org
+https://www.protectoradeanimalesdefigueres.org
+https://www.protectoradeanimalesdecerdanyola.org
+https://www.protectoradeanimalesdebadalona.org
+https://www.protectoradeanimalesdesabadell.org
+https://www.protectoradeanimalesdecastelldefels.org
+https://www.protectoradeanimalesdebarbera.org
+https://www.protectoradeanimalesdeblanes.org
+https://www.protectoradeanimalesdeamposta.org
+https://www.protectoradeanimalesdeolot.org
+https://www.protectoradeanimalesdeterrassa.org
+https://www.protectoradeanimalesdepalamos.org
+https://www.protectoradeanimalesdecalella.org
+https://www.protectoradeanimalesdecastellar.org
+
+# Example domains (will be converted to https://)
+protectora-barcelona.org
+asociacion-gatos-cataluna.com
+refugio-perros-tarragona.org
